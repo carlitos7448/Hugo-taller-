@@ -3,327 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FROM - Explorador de la Serie | API OMDb</title>
-    <meta name="description" content="Aplicación web para consultar información de la serie FROM utilizando la API de OMDb">
-    <meta name="author" content="Explorador FROM">
+    <title>FROM (2022) | Serie Oficial + PWA</title>
+    <meta name="description" content="Aplicación dedicada a la serie FROM (2022) consumiendo OMDb API y lista de episodios por temporada.">
+    <meta name="theme-color" content="#0b0b0f">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Capa de ruido para efecto visual cinematografico -->
     <div class="bg-noise"></div>
-    <!-- Viñeta oscura para dar profundidad -->
     <div class="vignette"></div>
-    
-    <div class="container">
-        <!-- ==============================================
-             ENCABEZADO PRINCIPAL - SERIE FROM
-             ============================================== -->
-        <header class="header">
-            <div class="header-glow"></div>
-            <div class="header-symbol"></div>
-            <div class="header-content">
-                <div class="series-badge">SERIE ORIGINAL</div>
-                <h1>FROM</h1>
-                <div class="title-divider">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-                <p class="tagline">"No puedes escapar. No puedes esconderte. Estas atrapado."</p>
-                <div class="header-stats">
-                    <div class="stat">
-                        <span class="stat-value">2022</span>
-                        <span class="stat-label">AÑO</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat">
-                        <span class="stat-value">3</span>
-                        <span class="stat-label">TEMPORADAS</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat">
-                        <span class="stat-value">Mystery</span>
-                        <span class="stat-label">GENERO</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat">
-                        <span class="stat-value">MGM+</span>
-                        <span class="stat-label">CADENA</span>
-                    </div>
-                </div>
-            </div>
+
+    <main class="app">
+        <header class="hero">
+            <div class="hero-glow"></div>
+            <p class="badge">SERIE DESTACADA</p>
+            <h1>FROM</h1>
+            <p class="tagline">El pueblo del que nadie puede salir.</p>
+            <p class="subtitle">Aplicación oficial dedicada exclusivamente a la serie FROM (2022).</p>
         </header>
 
-        <!-- ==============================================
-             NAVEGACION PRINCIPAL - 5 OPCIONES DE CONSULTA
-             Cada boton corresponde a un tipo de consulta a la API
-             ============================================== -->
-        <nav class="nav-container">
-            <div class="nav-indicator"></div>
-            <button class="nav-btn active" data-type="serie" aria-label="Informacion de la serie">
-                <span class="nav-icon">IN</span>
-                <span>INFORMACION</span>
-            </button>
-            <button class="nav-btn" data-type="temporada" aria-label="Temporadas y episodios">
-                <span class="nav-icon">EP</span>
-                <span>EPISODIOS</span>
-            </button>
-            <button class="nav-btn" data-type="episodio" aria-label="Episodio con descripcion">
-                <span class="nav-icon">DE</span>
-                <span>DETALLE EPISODIO</span>
-            </button>
-            <button class="nav-btn" data-type="anio" aria-label="Busqueda por año">
-                <span class="nav-icon">AN</span>
-                <span>BUSQUEDA POR AÑO</span>
-            </button>
-            <button class="nav-btn" data-type="id" aria-label="Busqueda por ID">
-                <span class="nav-icon">ID</span>
-                <span>BUSQUEDA POR ID</span>
-            </button>
-        </nav>
+        <section class="card" aria-labelledby="serie-heading">
+            <div class="card-header">
+                <h2 id="serie-heading">Ficha Completa</h2>
+                <button id="refresh-series" class="btn-primary" type="button">Actualizar Datos</button>
+            </div>
+            <div id="series-content" class="content-area"></div>
+        </section>
 
-        <!-- ==============================================
-             PANEL 1: CONSULTA DE INFORMACION DE SERIE
-             Endpoint: /?t={titulo}&plot=full
-             ============================================== -->
-        <div id="panel-serie" class="panel active">
-            <div class="panel-header">
-                <div class="panel-title">
-                    <div class="title-icon"></div>
-                    <h3>INFORMACION COMPLETA DE LA SERIE</h3>
-                </div>
-                <p class="panel-desc">Obtiene todos los detalles, calificaciones y sinopsis de la serie seleccionada</p>
-            </div>
-            <div class="panel-body">
-                <div class="selector-group">
-                    <label class="selector-label">
-                        <span class="label-text">SELECCIONAR SERIE</span>
-                        <div class="selector-wrapper">
-                            <select id="serie-select" class="premium-select">
-                                <option value="From">FROM - SERIE ASIGNADA</option>
-                                <option value="Lost">Lost (2004-2010)</option>
-                                <option value="Stranger Things">Stranger Things (2016- )</option>
-                                <option value="The Walking Dead">The Walking Dead (2010-2022)</option>
-                                <option value="Breaking Bad">Breaking Bad (2008-2013)</option>
-                            </select>
-                        </div>
-                    </label>
-                    <button class="btn-primary" onclick="buscarSerie()">
-                        <span>BUSCAR SERIE</span>
-                        <span class="btn-arrow">→</span>
-                    </button>
+        <section class="card" aria-labelledby="season-heading">
+            <div class="card-header">
+                <h2 id="season-heading">Temporadas y Episodios</h2>
+                <div class="controls">
+                    <label for="season-select">Temporada</label>
+                    <select id="season-select" class="premium-select"></select>
+                    <button id="load-season" class="btn-primary" type="button">Ver Episodios</button>
                 </div>
             </div>
-        </div>
+            <div id="season-content" class="content-area"></div>
+        </section>
 
-        <!-- ==============================================
-             PANEL 2: CONSULTA DE TEMPORADA Y EPISODIOS
-             Endpoint: /?i={imdbID}&Season={numero}
-             ============================================== -->
-        <div id="panel-temporada" class="panel">
-            <div class="panel-header">
-                <div class="panel-title">
-                    <div class="title-icon"></div>
-                    <h3>EXPLORAR TEMPORADAS Y EPISODIOS</h3>
-                </div>
-                <p class="panel-desc">Lista completa de episodios con sus respectivas sinopsis</p>
-            </div>
-            <div class="panel-body">
-                <div class="selector-group">
-                    <label class="selector-label">
-                        <span class="label-text">SERIE</span>
-                        <div class="selector-wrapper">
-                            <select id="temporada-serie" class="premium-select">
-                                <option value="From">FROM</option>
-                                <option value="Lost">Lost</option>
-                                <option value="Stranger Things">Stranger Things</option>
-                                <option value="Breaking Bad">Breaking Bad</option>
-                            </select>
-                        </div>
-                    </label>
-                    <label class="selector-label">
-                        <span class="label-text">TEMPORADA</span>
-                        <div class="selector-wrapper">
-                            <select id="season-select" class="premium-select">
-                                <option value="1">TEMPORADA 1</option>
-                                <option value="2">TEMPORADA 2</option>
-                                <option value="3">TEMPORADA 3</option>
-                            </select>
-                        </div>
-                    </label>
-                    <button class="btn-primary" onclick="buscarTemporada()">
-                        <span>VER EPISODIOS</span>
-                        <span class="btn-arrow">→</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==============================================
-             PANEL 3: CONSULTA DE EPISODIO INDIVIDUAL
-             Endpoint: /?i={imdbID}&Season={num}&Episode={num}
-             ============================================== -->
-        <div id="panel-episodio" class="panel">
-            <div class="panel-header">
-                <div class="panel-title">
-                    <div class="title-icon"></div>
-                    <h3>EPISODIO CON DESCRIPCION COMPLETA</h3>
-                </div>
-                <p class="panel-desc">Informacion detallada de un episodio especifico incluyendo sinopsis</p>
-            </div>
-            <div class="panel-body">
-                <div class="selector-group three-cols">
-                    <label class="selector-label">
-                        <span class="label-text">SERIE</span>
-                        <div class="selector-wrapper">
-                            <select id="episodio-serie" class="premium-select">
-                                <option value="From">FROM</option>
-                                <option value="Lost">Lost</option>
-                                <option value="Stranger Things">Stranger Things</option>
-                                <option value="Breaking Bad">Breaking Bad</option>
-                            </select>
-                        </div>
-                    </label>
-                    <label class="selector-label">
-                        <span class="label-text">TEMPORADA</span>
-                        <div class="selector-wrapper">
-                            <select id="episodio-season" class="premium-select">
-                                <option value="1">TEMPORADA 1</option>
-                                <option value="2">TEMPORADA 2</option>
-                                <option value="3">TEMPORADA 3</option>
-                            </select>
-                        </div>
-                    </label>
-                    <label class="selector-label">
-                        <span class="label-text">EPISODIO</span>
-                        <div class="selector-wrapper">
-                            <select id="episodio-number" class="premium-select">
-                                <option value="1">EPISODIO 1</option>
-                                <option value="2">EPISODIO 2</option>
-                                <option value="3">EPISODIO 3</option>
-                                <option value="4">EPISODIO 4</option>
-                                <option value="5">EPISODIO 5</option>
-                                <option value="6">EPISODIO 6</option>
-                                <option value="7">EPISODIO 7</option>
-                                <option value="8">EPISODIO 8</option>
-                                <option value="9">EPISODIO 9</option>
-                                <option value="10">EPISODIO 10</option>
-                            </select>
-                        </div>
-                    </label>
-                    <button class="btn-primary" onclick="buscarEpisodioIndividual()">
-                        <span>VER EPISODIO</span>
-                        <span class="btn-arrow">→</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==============================================
-             PANEL 4: BUSQUEDA POR AÑO DE ESTRENO
-             Endpoint: /?s=series&y={año}&type=series
-             ============================================== -->
-        <div id="panel-anio" class="panel">
-            <div class="panel-header">
-                <div class="panel-title">
-                    <div class="title-icon"></div>
-                    <h3>DESCUBRIR POR AÑO DE ESTRENO</h3>
-                </div>
-                <p class="panel-desc">Explora las series mas destacadas de cada año</p>
-            </div>
-            <div class="panel-body">
-                <div class="selector-group">
-                    <label class="selector-label">
-                        <span class="label-text">SELECCIONAR AÑO</span>
-                        <div class="year-selector" id="year-value" onclick="cambiarYear()">2022</div>
-                    </label>
-                    <button class="btn-primary" onclick="buscarPorAnio()">
-                        <span>BUSCAR POR AÑO</span>
-                        <span class="btn-arrow">→</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==============================================
-             PANEL 5: BUSQUEDA POR IMDb ID
-             Endpoint: /?i={imdbID}&plot=full
-             ============================================== -->
-        <div id="panel-id" class="panel">
-            <div class="panel-header">
-                <div class="panel-title">
-                    <div class="title-icon"></div>
-                    <h3>BUSQUEDA POR IMDb ID</h3>
-                </div>
-                <p class="panel-desc">Localizacion precisa mediante identificador unico de IMDb</p>
-            </div>
-            <div class="panel-body">
-                <div class="selector-group">
-                    <label class="selector-label">
-                        <span class="label-text">IMDb ID</span>
-                        <div class="selector-wrapper">
-                            <select id="id-select" class="premium-select">
-                                <option value="tt9813792">FROM (tt9813792)</option>
-                                <option value="tt0411008">Lost (tt0411008)</option>
-                                <option value="tt4574334">Stranger Things (tt4574334)</option>
-                                <option value="tt1520211">The Walking Dead (tt1520211)</option>
-                                <option value="tt0903747">Breaking Bad (tt0903747)</option>
-                            </select>
-                        </div>
-                    </label>
-                    <button class="btn-primary" onclick="buscarPorID()">
-                        <span>BUSCAR POR ID</span>
-                        <span class="btn-arrow">→</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==============================================
-             AREA DE RESULTADOS
-             Donde se muestra la informacion obtenida de la API
-             ============================================== -->
-        <div class="results-container">
-            <div class="results-header">
-                <div class="results-title">
-                    <div class="results-glow"></div>
-                    <h2>RESULTADOS</h2>
-                    <div class="results-subtitle">Informacion obtenida desde OMDb API</div>
-                </div>
-            </div>
-            <div class="results-content" id="result-content">
-                <div class="welcome-card">
-                    <div class="welcome-symbol">
-                        <div class="symbol-inner"></div>
-                    </div>
-                    <h3>EXPLORADOR FROM</h3>
-                    <p>Bienvenido al sistema de consulta de la serie FROM</p>
-                    <div class="welcome-hint">Selecciona una opcion del menu para comenzar tu exploracion</div>
-                    <div class="series-badge-mini">SERIE ASIGNADA: FROM</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==============================================
-             PIE DE PAGINA
-             ============================================== -->
         <footer class="footer">
-            <div class="footer-content">
-                <div class="footer-logo">FROM EXPLORER</div>
-                <div class="footer-info">
-                    <span>Powered by OMDb API</span>
-                    <span class="footer-divider">|</span>
-                    <span>Datos oficiales de IMDb</span>
-                    <span class="footer-divider">|</span>
-                    <span>Serie asignada: FROM</span>
-                </div>
-            </div>
+            <span>Powered by OMDb API</span>
+            <span class="dot">•</span>
+            <span>IMDb ID: tt9813792</span>
+            <span class="dot">•</span>
+            <span>PWA instalable</span>
         </footer>
-    </div>
+    </main>
 
     <script src="script.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+                    console.error("No se pudo registrar el Service Worker:", error);
+                });
+            });
+        }
+    </script>
 </body>
 </html>

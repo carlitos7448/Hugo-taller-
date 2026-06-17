@@ -1,867 +1,316 @@
 /* ==============================================
-   DISENO PROFESIONAL - TEMATICA SERIE FROM
-   Estilo cinematografico oscuro con acentos amarillos
-   Paleta de colores inspirada en la estetica de la serie
+   DISENO MODERNO ESTILO STREAMING
+   Aplicacion dedicada exclusivamente a FROM
    ============================================== */
 
-/* ==============================================
-   VARIABLES GLOBALES CSS
-   Define todos los colores y valores reutilizables
-   ============================================== */
 :root {
-    --primary: #d4a017;
-    --primary-dark: #b8860b;
-    --primary-light: #ffd700;
-    --dark: #0a0a0a;
-    --dark-card: #0f0f0f;
-    --dark-surface: #141414;
-    --text-primary: #ffffff;
-    --text-secondary: #b0b0b0;
-    --text-muted: #6b6b6b;
-    --border-color: rgba(212, 160, 23, 0.3);
-    --glow-color: rgba(212, 160, 23, 0.15);
-    --transition-default: all 0.3s ease;
+    --bg: #08080b;
+    --surface: #11131a;
+    --surface-strong: #161925;
+    --primary: #dcb24d;
+    --primary-strong: #c08f29;
+    --text: #f4f4f5;
+    --text-soft: #b5b7be;
+    --border: rgba(220, 178, 77, 0.28);
+    --danger: #e05757;
 }
 
-/* ==============================================
-   RESETEO Y ESTILOS BASE
-   Normaliza los estilos entre navegadores
-   ============================================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* ==============================================
-   CUERPO DEL DOCUMENTO
-   Fondo oscuro caracteristico de la serie
-   ============================================== */
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--dark);
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
     min-height: 100vh;
-    color: var(--text-primary);
-    position: relative;
-    overflow-x: hidden;
 }
 
-/* ==============================================
-   EFECTOS VISUALES DE FONDO
-   Ruido y viñeta para textura cinematografica
-   ============================================== */
-.bg-noise {
+.bg-noise,
+.vignette {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    inset: 0;
     pointer-events: none;
-    z-index: 0;
+}
+
+.bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
 }
 
 .vignette {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.8) 100%);
-    pointer-events: none;
-    z-index: 0;
+    background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.82) 100%);
 }
 
-/* ==============================================
-   CONTENEDOR PRINCIPAL
-   Centra el contenido y limita el ancho maximo
-   ============================================== */
-.container {
+.app {
     position: relative;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 30px 40px;
     z-index: 1;
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 28px 0 44px;
 }
 
-/* ==============================================
-   ENCABEZADO CINEMATOGRAFICO
-   Diseño inspirado en creditos de la serie
-   ============================================== */
-.header {
+.hero {
     position: relative;
-    text-align: center;
-    padding: 60px 40px;
-    margin-bottom: 40px;
-    background: linear-gradient(135deg, rgba(26,26,10,0.95) 0%, rgba(10,10,5,0.98) 100%);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
     overflow: hidden;
-}
-
-/* Linea de brillo animada en la parte superior */
-.header-glow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--primary), var(--primary-light), var(--primary), transparent);
-    animation: glowMove 3s ease-in-out infinite;
-}
-
-@keyframes glowMove {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
-}
-
-/* Simbolo decorativo en esquina */
-.header-symbol {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-    width: 40px;
-    height: 40px;
-    border: 2px solid var(--primary);
-    transform: rotate(45deg);
-    opacity: 0.3;
-}
-
-/* Insignia de serie original */
-.series-badge {
-    display: inline-block;
-    padding: 6px 16px;
-    background: rgba(212, 160, 23, 0.15);
-    border: 1px solid var(--primary);
-    border-radius: 40px;
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    color: var(--primary-light);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 48px 34px;
     margin-bottom: 24px;
+    background: linear-gradient(135deg, #19150f, #101117 55%, #121725);
 }
 
-/* Titulo principal con gradiente */
-.header h1 {
-    font-size: 6rem;
-    font-weight: 900;
-    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 50%, #8b6914 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    letter-spacing: 8px;
-    margin-bottom: 16px;
-    text-shadow: 0 0 30px rgba(212, 160, 23, 0.3);
-}
-
-/* Divisor decorativo del titulo */
-.title-divider {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin: 24px 0;
-}
-
-.title-divider span {
-    width: 40px;
-    height: 2px;
-    background: var(--primary);
-}
-
-.title-divider span:nth-child(2) {
-    width: 80px;
-}
-
-/* Frase de la serie */
-.tagline {
-    font-size: 0.9rem;
-    letter-spacing: 2px;
-    color: var(--text-secondary);
-    font-style: italic;
-    margin-bottom: 32px;
-}
-
-/* Estadisticas de la serie */
-.header-stats {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    margin-top: 20px;
-    flex-wrap: wrap;
-}
-
-.stat {
-    text-align: center;
-}
-
-.stat-value {
-    display: block;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--primary-light);
-}
-
-.stat-label {
-    font-size: 0.7rem;
-    letter-spacing: 1px;
-    color: var(--text-muted);
-}
-
-.stat-divider {
-    width: 1px;
-    background: var(--border-color);
-}
-
-/* ==============================================
-   NAVEGACION PREMIUM
-   Menu de pestañas para las 5 opciones de consulta
-   ============================================== */
-.nav-container {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    background: rgba(20, 20, 20, 0.8);
-    backdrop-filter: blur(10px);
-    border-radius: 60px;
-    padding: 8px;
-    margin-bottom: 40px;
-    border: 1px solid var(--border-color);
-    flex-wrap: wrap;
-}
-
-/* Indicador animado de pestaña activa */
-.nav-indicator {
+.hero-glow {
     position: absolute;
-    bottom: 8px;
-    left: 0;
-    height: 2px;
-    background: var(--primary);
-    transition: var(--transition-default);
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(220, 178, 77, 0.28), transparent 50%);
 }
 
-/* Botones de navegacion */
-.nav-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 28px;
-    background: transparent;
-    border: none;
-    color: var(--text-secondary);
-    font-family: 'Inter', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: var(--transition-default);
-    border-radius: 40px;
-}
-
-/* Icono textual de los botones */
-.nav-icon {
-    font-size: 0.9rem;
-    font-weight: 800;
+.badge {
+    position: relative;
+    display: inline-block;
+    font-size: 0.74rem;
+    letter-spacing: 1.2px;
+    font-weight: 700;
     color: var(--primary);
+    margin-bottom: 14px;
 }
 
-.nav-btn:hover {
-    color: var(--primary-light);
-    background: rgba(212, 160, 23, 0.1);
-}
-
-.nav-btn.active {
-    color: var(--primary-light);
-    background: rgba(212, 160, 23, 0.15);
-}
-
-/* ==============================================
-   PANELES DE CONSULTA
-   Cada panel corresponde a un tipo de endpoint
-   ============================================== */
-.panel {
-    display: none;
-    background: rgba(15, 15, 15, 0.9);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    margin-bottom: 40px;
-    overflow: hidden;
-    animation: panelFadeIn 0.4s ease;
-}
-
-.panel.active {
-    display: block;
-}
-
-@keyframes panelFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Cabecera del panel */
-.panel-header {
-    padding: 24px 30px;
-    border-bottom: 1px solid var(--border-color);
-    background: linear-gradient(135deg, rgba(212, 160, 23, 0.05), transparent);
-}
-
-.panel-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-}
-
-/* Barra decorativa del titulo */
-.title-icon {
-    width: 6px;
-    height: 24px;
-    background: var(--primary);
-    border-radius: 3px;
-}
-
-.panel-title h3 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: var(--primary-light);
-}
-
-.panel-desc {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    margin-left: 18px;
-}
-
-/* Cuerpo del panel con formularios */
-.panel-body {
-    padding: 30px;
-}
-
-/* Grupos de selectores */
-.selector-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    align-items: flex-end;
-}
-
-.selector-group.three-cols {
-    gap: 15px;
-}
-
-.selector-label {
-    flex: 1;
-    min-width: 180px;
-}
-
-/* Etiquetas de los campos */
-.label-text {
-    display: block;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    color: var(--text-muted);
+.hero h1 {
+    position: relative;
+    font-size: clamp(2.6rem, 9vw, 5.6rem);
+    letter-spacing: 4px;
     margin-bottom: 8px;
 }
 
-.selector-wrapper {
+.tagline,
+.subtitle {
     position: relative;
+    color: var(--text-soft);
 }
 
-/* Selectores estilizados - SIN CAJAS DE TEXTO */
-.premium-select {
-    width: 100%;
-    padding: 14px 18px;
-    background: var(--dark-surface);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    color: var(--text-primary);
-    font-family: 'Inter', sans-serif;
+.tagline {
+    font-size: 1.02rem;
+    margin-bottom: 8px;
+}
+
+.subtitle {
     font-size: 0.9rem;
-    cursor: pointer;
-    transition: var(--transition-default);
 }
 
-.premium-select:hover {
-    border-color: var(--primary);
-}
-
-.premium-select:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.2);
-}
-
-/* Selector de año clickeable - SIN CAJA DE TEXTO */
-.year-selector {
-    padding: 14px 18px;
-    background: var(--dark-surface);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    color: var(--primary-light);
-    font-size: 1.1rem;
-    font-weight: 700;
-    text-align: center;
-    cursor: pointer;
-    transition: var(--transition-default);
-}
-
-.year-selector:hover {
-    border-color: var(--primary);
-    transform: scale(1.02);
-}
-
-/* Boton principal de accion */
-.btn-primary {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 32px;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    border: none;
-    border-radius: 40px;
-    color: var(--dark);
-    font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: var(--transition-default);
-}
-
-.btn-arrow {
-    transition: transform 0.3s ease;
-}
-
-.btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(212, 160, 23, 0.3);
-}
-
-.btn-primary:hover .btn-arrow {
-    transform: translateX(5px);
-}
-
-/* ==============================================
-   AREA DE RESULTADOS
-   Muestra la informacion obtenida de la API
-   ============================================== */
-.results-container {
-    background: rgba(15, 15, 15, 0.6);
-    backdrop-filter: blur(5px);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 20px;
-}
-
-.results-header {
-    padding: 20px 30px;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.results-title {
-    position: relative;
-}
-
-.results-glow {
-    position: absolute;
-    top: -20px;
-    left: -30px;
-    right: -30px;
-    height: 100px;
-    background: radial-gradient(circle, rgba(212, 160, 23, 0.08), transparent);
-    pointer-events: none;
-}
-
-.results-title h2 {
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: var(--primary-light);
-    margin-bottom: 6px;
-}
-
-.results-subtitle {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-}
-
-.results-content {
-    padding: 30px;
-    min-height: 400px;
-}
-
-/* ==============================================
-   TARJETA DE BIENVENIDA
-   Pantalla inicial antes de cualquier consulta
-   ============================================== */
-.welcome-card {
-    text-align: center;
-    padding: 60px 40px;
-}
-
-.welcome-symbol {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 24px;
-    position: relative;
-}
-
-.symbol-inner {
-    width: 100%;
-    height: 100%;
-    border: 2px solid var(--primary);
-    transform: rotate(45deg);
-    position: relative;
-}
-
-.symbol-inner::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: -8px;
-    right: -8px;
-    bottom: -8px;
-    border: 1px solid rgba(212, 160, 23, 0.5);
-}
-
-.welcome-card h3 {
-    font-size: 1.5rem;
-    color: var(--primary-light);
-    margin-bottom: 12px;
-}
-
-.welcome-card p {
-    color: var(--text-secondary);
+.card {
+    background: rgba(17, 19, 26, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 18px;
     margin-bottom: 20px;
 }
 
-.welcome-hint {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    margin-bottom: 24px;
-}
-
-.series-badge-mini {
-    display: inline-block;
-    padding: 6px 16px;
-    background: rgba(212, 160, 23, 0.1);
-    border: 1px solid var(--border-color);
-    border-radius: 40px;
-    font-size: 0.7rem;
-    color: var(--primary-light);
-}
-
-/* ==============================================
-   TARJETA DE INFORMACION DE SERIE
-   Estructura para mostrar los datos de la API
-   ============================================== */
-.info-card {
-    background: linear-gradient(135deg, rgba(20, 20, 20, 0.8), rgba(10, 10, 10, 0.9));
-    border-radius: 16px;
-    overflow: hidden;
-}
-
-.serie-grid {
+.card-header {
     display: flex;
-    gap: 30px;
+    gap: 14px;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-header h2 {
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.controls {
+    display: flex;
+    align-items: end;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
-.poster-section {
-    flex: 0 0 220px;
+.controls label {
+    font-size: 0.78rem;
+    color: var(--text-soft);
 }
 
-.poster-section img {
+.content-area {
+    padding: 22px;
+    min-height: 200px;
+}
+
+.premium-select {
+    min-width: 140px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-strong);
+    color: var(--text);
+}
+
+.btn-primary {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(130deg, var(--primary), var(--primary-strong));
+    color: #0f1014;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.05);
+}
+
+.loading-state,
+.error-state {
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.loading-state {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.error-state {
+    background: rgba(224, 87, 87, 0.14);
+    border: 1px solid rgba(224, 87, 87, 0.36);
+    color: var(--danger);
+}
+
+.serie-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+}
+
+.poster-section img,
+.placeholder-img {
     width: 100%;
     border-radius: 12px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-.details-section {
-    flex: 1;
+.placeholder-img {
+    background: #1c1f2a;
+    border: 1px dashed var(--border);
+    padding: 20px;
+    text-align: center;
+    color: var(--text-soft);
 }
 
 .serie-title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--primary-light);
-    margin-bottom: 20px;
-    border-left: 3px solid var(--primary);
-    padding-left: 16px;
+    font-size: 1.6rem;
+    margin-bottom: 14px;
 }
 
-/* Grid de informacion */
 .info-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 12px;
-    margin-bottom: 20px;
 }
 
 .info-item {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    border: 1px solid rgba(220, 178, 77, 0.18);
+    border-radius: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.01);
 }
 
 .info-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: var(--text-muted);
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-soft);
+    margin-bottom: 4px;
 }
 
 .info-value {
     font-size: 0.9rem;
-    color: var(--text-primary);
 }
 
-/* Sinopsis o plot */
 .plot-text {
-    margin-top: 20px;
-    padding: 16px;
-    background: rgba(0, 0, 0, 0.3);
-    border-left: 2px solid var(--primary);
-    border-radius: 8px;
-    line-height: 1.6;
-    font-size: 0.85rem;
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    border-left: 3px solid var(--primary);
+    background: rgba(0, 0, 0, 0.24);
+    color: var(--text-soft);
+    line-height: 1.5;
 }
 
-/* Calificaciones */
 .rating-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    background: rgba(212, 160, 23, 0.15);
-    border-radius: 40px;
-    margin-right: 10px;
-    margin-top: 10px;
-    font-size: 0.8rem;
+    display: inline-block;
+    margin-top: 12px;
+    margin-right: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--primary);
 }
 
-/* ==============================================
-   LISTA DE EPISODIOS
-   Cada episodio muestra titulo, fecha y descripcion
-   ============================================== */
 .episode-list {
-    max-height: 500px;
-    overflow-y: auto;
+    display: grid;
+    gap: 10px;
 }
 
 .episode-item {
-    background: rgba(20, 20, 20, 0.6);
-    border-left: 3px solid var(--primary);
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 16px;
-    transition: var(--transition-default);
+    border: 1px solid rgba(220, 178, 77, 0.22);
+    border-radius: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.02);
 }
 
-.episode-item:hover {
-    background: rgba(212, 160, 23, 0.05);
-    transform: translateX(5px);
-}
-
-.episode-header {
+.episode-top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
 .episode-number {
+    color: var(--primary);
     font-weight: 700;
-    color: var(--primary-light);
-    font-size: 0.9rem;
 }
 
 .episode-title {
     font-weight: 600;
-    color: var(--text-primary);
 }
 
-.episode-rating {
-    font-size: 0.75rem;
-    color: var(--text-muted);
+.episode-meta {
+    color: var(--text-soft);
+    font-size: 0.82rem;
 }
 
-.episode-date {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-}
-
-.episode-description {
-    font-size: 0.8rem;
-    line-height: 1.5;
-    color: var(--text-secondary);
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(212, 160, 23, 0.2);
-}
-
-/* ==============================================
-   ESTADOS DE CARGA Y ERROR
-   Manejo de feedback para el usuario
-   ============================================== */
-.loading-state {
-    text-align: center;
-    padding: 60px;
-}
-
-.spinner {
-    width: 50px;
-    height: 50px;
-    border: 2px solid rgba(212, 160, 23, 0.2);
-    border-top-color: var(--primary);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto 20px;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-.error-state {
-    text-align: center;
-    padding: 40px;
-    background: rgba(220, 53, 69, 0.1);
-    border: 1px solid rgba(220, 53, 69, 0.3);
-    border-radius: 12px;
-}
-
-.error-state p {
-    color: #dc3545;
-}
-
-.placeholder-img {
-    background: linear-gradient(135deg, #1a1a0a, #0a0a05);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 40px;
-    text-align: center;
-    color: var(--text-muted);
-}
-
-/* ==============================================
-   PIE DE PAGINA
-   ============================================== */
 .footer {
-    margin-top: 50px;
-    padding: 24px 0;
-    border-top: 1px solid var(--border-color);
-    text-align: center;
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.footer-logo {
+    color: var(--text-soft);
     font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: var(--text-muted);
+    text-align: center;
+    padding: 18px 12px;
 }
 
-.footer-info {
-    font-size: 0.7rem;
-    color: var(--text-muted);
+.dot {
+    margin: 0 6px;
 }
 
-.footer-divider {
-    margin: 0 10px;
-}
-
-/* ==============================================
-   MEDIA QUERIES - RESPONSIVE DESIGN
-   Adaptacion para dispositivos moviles y tablets
-   ============================================== */
-@media (max-width: 968px) {
-    .container {
-        padding: 20px;
-    }
-    
-    .header h1 {
-        font-size: 3.5rem;
-        letter-spacing: 4px;
-    }
-    
-    .nav-btn {
-        padding: 10px 16px;
-        font-size: 0.7rem;
-    }
-    
-    .selector-group {
-        flex-direction: column;
-    }
-    
-    .selector-label {
-        width: 100%;
-    }
-    
-    .btn-primary {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .serie-grid {
-        flex-direction: column;
-    }
-    
-    .poster-section {
-        flex: auto;
-        max-width: 220px;
-        margin: 0 auto;
-    }
-}
-
-@media (max-width: 768px) {
-    .nav-container {
-        gap: 5px;
-    }
-    
-    .nav-btn {
-        flex: 1;
-        justify-content: center;
-        padding: 8px 12px;
-    }
-    
-    .nav-icon {
-        display: none;
-    }
-    
-    .header-stats {
-        gap: 20px;
-    }
-    
-    .stat-divider {
-        display: none;
-    }
-    
-    .info-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .episode-header {
+@media (max-width: 820px) {
+    .card-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
+    }
+
+    .controls {
+        width: 100%;
+    }
+
+    .premium-select,
+    .btn-primary {
+        width: 100%;
+    }
+
+    .serie-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .poster-section {
+        max-width: 240px;
     }
 }
