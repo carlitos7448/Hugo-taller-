@@ -1,6 +1,10 @@
 /* ==============================================
-   DISENO MODERNO ESTILO STREAMING
-   Aplicacion dedicada exclusivamente a FROM
+   DISENO MODERNO ESTILO STREAMING - FROM
+   Compatibilidad responsive objetivo:
+   - Moviles/Tablets: iOS, Android 10+, HarmonyOS (tablet)
+   - Pantallas grandes: Android TV
+   - Navegadores PC: Chrome, Firefox, Edge, Safari,
+     Comodo Dragon, SeaMonkey, Midori, DuckDuckGo
    ============================================== */
 
 :root {
@@ -13,25 +17,61 @@
     --text-soft: #b5b7be;
     --border: rgba(220, 178, 77, 0.28);
     --danger: #e05757;
+    --app-max: 1200px;
+    --app-padding: 20px;
+    --radius-lg: 22px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+    --touch-min: 44px;
+    --focus-ring: 0 0 0 3px rgba(220, 178, 77, 0.45);
 }
 
-* {
+@supports (padding: max(0px)) {
+    :root {
+        --app-padding: clamp(16px, 4vw, 40px);
+    }
+}
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: "Inter", Arial, sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: rgba(220, 178, 77, 0.2);
+}
+
+@supports (min-height: 100dvh) {
+    body {
+        min-height: 100dvh;
+    }
 }
 
 .bg-noise,
 .vignette {
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     pointer-events: none;
 }
 
@@ -46,124 +86,254 @@ body {
 .app {
     position: relative;
     z-index: 1;
-    width: min(1200px, 92%);
+    width: 92%;
+    max-width: var(--app-max);
     margin: 0 auto;
-    padding: 28px 0 44px;
+    padding-top: calc(var(--app-padding) + env(safe-area-inset-top, 0px));
+    padding-right: calc(var(--app-padding) + env(safe-area-inset-right, 0px));
+    padding-bottom: calc(var(--app-padding) + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(var(--app-padding) + env(safe-area-inset-left, 0px));
 }
 
+@supports (width: min(100%, 1200px)) {
+    .app {
+        width: min(var(--app-max), 100% - var(--app-padding) * 2);
+        max-width: none;
+    }
+}
+
+/* ==============================================
+   HERO
+   ============================================== */
 .hero {
     position: relative;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 48px 34px;
-    margin-bottom: 24px;
+    border-radius: var(--radius-lg);
+    padding: 32px 20px;
+    margin-bottom: 20px;
+    background: #101117;
     background: linear-gradient(135deg, #19150f, #101117 55%, #121725);
+    text-align: left;
 }
 
 .hero-glow {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     background: radial-gradient(circle at 80% 20%, rgba(220, 178, 77, 0.28), transparent 50%);
 }
 
 .badge {
     position: relative;
     display: inline-block;
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     letter-spacing: 1.2px;
     font-weight: 700;
     color: var(--primary);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
 }
 
 .hero h1 {
     position: relative;
-    font-size: clamp(2.6rem, 9vw, 5.6rem);
-    letter-spacing: 4px;
+    font-size: 2.6rem;
+    letter-spacing: 3px;
     margin-bottom: 8px;
+    line-height: 1.05;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .tagline,
 .subtitle {
     position: relative;
     color: var(--text-soft);
+    max-width: 52ch;
 }
 
 .tagline {
-    font-size: 1.02rem;
+    font-size: 1rem;
     margin-bottom: 8px;
 }
 
 .subtitle {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
 }
 
+@supports (font-size: clamp(1rem, 2vw, 1.2rem)) {
+    .badge {
+        font-size: clamp(0.65rem, 2vw, 0.74rem);
+    }
+
+    .hero h1 {
+        font-size: clamp(2.4rem, 12vw, 5.6rem);
+        letter-spacing: clamp(2px, 1.5vw, 6px);
+    }
+
+    .tagline {
+        font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+    }
+
+    .subtitle {
+        font-size: clamp(0.82rem, 2vw, 0.95rem);
+    }
+
+    .hero {
+        padding: clamp(28px, 6vw, 56px) clamp(20px, 4vw, 40px);
+        margin-bottom: clamp(16px, 3vw, 28px);
+    }
+}
+
+/* ==============================================
+   TARJETAS Y CONTROLES
+   ============================================== */
 .card {
     background: rgba(17, 19, 26, 0.92);
     border: 1px solid var(--border);
-    border-radius: 18px;
-    margin-bottom: 20px;
+    border-radius: var(--radius-md);
+    margin-bottom: 18px;
 }
 
 .card-header {
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
     gap: 14px;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
     justify-content: space-between;
+    -webkit-box-align: end;
+    -ms-flex-align: end;
     align-items: flex-end;
-    padding: 20px 22px;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    padding: 18px;
     border-bottom: 1px solid var(--border);
 }
 
 .card-header h2 {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: var(--primary);
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .controls {
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
-    align-items: end;
+    -webkit-box-align: end;
+    -ms-flex-align: end;
+    align-items: flex-end;
     gap: 10px;
+    -ms-flex-wrap: wrap;
     flex-wrap: wrap;
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 280px;
+    flex: 1 1 280px;
+    -webkit-box-pack: end;
+    -ms-flex-pack: end;
+    justify-content: flex-end;
 }
 
 .controls label {
     font-size: 0.78rem;
     color: var(--text-soft);
+    width: 100%;
 }
 
 .content-area {
-    padding: 22px;
-    min-height: 200px;
+    padding: 18px;
+    min-height: 180px;
 }
 
 .premium-select {
     min-width: 140px;
-    padding: 10px 12px;
+    min-height: var(--touch-min);
+    padding: 10px 14px;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--surface-strong);
     color: var(--text);
+    font-size: 16px;
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 140px;
+    flex: 1 1 140px;
+    touch-action: manipulation;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--primary) 50%),
+        linear-gradient(135deg, var(--primary) 50%, transparent 50%);
+    background-position: calc(100% - 18px) calc(50% - 3px), calc(100% - 12px) calc(50% - 3px);
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 32px;
 }
 
 .btn-primary {
-    padding: 10px 16px;
+    min-height: var(--touch-min);
+    min-width: var(--touch-min);
+    padding: 10px 18px;
     border: none;
     border-radius: 10px;
+    background: var(--primary-strong);
     background: linear-gradient(130deg, var(--primary), var(--primary-strong));
     color: #0f1014;
     font-weight: 800;
+    font-size: 0.9rem;
     cursor: pointer;
+    white-space: nowrap;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+    touch-action: manipulation;
 }
 
 .btn-primary:hover {
     filter: brightness(1.05);
 }
 
+.btn-primary:active {
+    -webkit-transform: scale(0.98);
+    transform: scale(0.98);
+}
+
+/* Foco visible: teclado, control remoto (Android TV) y navegadores PC */
+.btn-primary:focus,
+.premium-select:focus,
+.episode-item:focus-within {
+    outline: none;
+}
+
+.btn-primary:focus-visible,
+.premium-select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    box-shadow: var(--focus-ring);
+}
+
+@supports selector(:focus-visible) {
+    .btn-primary:focus:not(:focus-visible),
+    .premium-select:focus:not(:focus-visible) {
+        outline: none;
+        box-shadow: none;
+    }
+}
+
+/* ==============================================
+   ESTADOS
+   ============================================== */
 .loading-state,
 .error-state {
-    border-radius: 12px;
-    padding: 22px;
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    font-size: 0.92rem;
 }
 
 .loading-state {
@@ -174,18 +344,45 @@ body {
     background: rgba(224, 87, 87, 0.14);
     border: 1px solid rgba(224, 87, 87, 0.36);
     color: var(--danger);
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
+/* ==============================================
+   FICHA DE SERIE
+   ============================================== */
 .serie-grid {
+    display: -ms-grid;
     display: grid;
+    -ms-grid-columns: 220px 1fr;
     grid-template-columns: 220px 1fr;
     gap: 20px;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: start;
+}
+
+.poster-section {
+    width: 100%;
+    max-width: 280px;
 }
 
 .poster-section img,
 .placeholder-img {
     width: 100%;
-    border-radius: 12px;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-sm);
+    max-height: 420px;
+    object-fit: cover;
+}
+
+@supports (aspect-ratio: 2 / 3) {
+    .poster-section img,
+    .placeholder-img {
+        aspect-ratio: 2 / 3;
+        max-height: none;
+    }
 }
 
 .placeholder-img {
@@ -194,24 +391,44 @@ body {
     padding: 20px;
     text-align: center;
     color: var(--text-soft);
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    min-height: 200px;
+}
+
+.details-section {
+    min-width: 0;
 }
 
 .serie-title {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     margin-bottom: 14px;
+    line-height: 1.2;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .info-grid {
+    display: -ms-grid;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
+    -ms-grid-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
 }
 
 .info-item {
     border: 1px solid rgba(220, 178, 77, 0.18);
     border-radius: 10px;
-    padding: 10px;
+    padding: 10px 12px;
     background: rgba(255, 255, 255, 0.01);
+    min-width: 0;
 }
 
 .info-label {
@@ -219,10 +436,14 @@ body {
     font-size: 0.72rem;
     color: var(--text-soft);
     margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .info-value {
     font-size: 0.9rem;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .plot-text {
@@ -232,36 +453,54 @@ body {
     border-left: 3px solid var(--primary);
     background: rgba(0, 0, 0, 0.24);
     color: var(--text-soft);
-    line-height: 1.5;
+    line-height: 1.6;
+    font-size: 0.9rem;
 }
 
 .rating-badge {
     display: inline-block;
-    margin-top: 12px;
+    margin-top: 10px;
     margin-right: 8px;
-    padding: 6px 10px;
+    padding: 6px 12px;
     border-radius: 999px;
     border: 1px solid var(--border);
     font-size: 0.78rem;
     color: var(--primary);
 }
 
+/* ==============================================
+   EPISODIOS
+   ============================================== */
 .episode-list {
+    display: -ms-grid;
     display: grid;
     gap: 10px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.episode-list .serie-title {
+    margin-bottom: 8px;
 }
 
 .episode-item {
     border: 1px solid rgba(220, 178, 77, 0.22);
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     padding: 12px;
     background: rgba(255, 255, 255, 0.02);
 }
 
 .episode-top {
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
     justify-content: space-between;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
     gap: 10px;
+    -ms-flex-wrap: wrap;
     flex-wrap: wrap;
     margin-bottom: 6px;
 }
@@ -269,48 +508,407 @@ body {
 .episode-number {
     color: var(--primary);
     font-weight: 700;
+    font-size: 0.88rem;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
 }
 
 .episode-title {
     font-weight: 600;
+    font-size: 0.95rem;
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .episode-meta {
     color: var(--text-soft);
     font-size: 0.82rem;
+    margin-top: 2px;
 }
 
+/* ==============================================
+   FOOTER
+   ============================================== */
 .footer {
     color: var(--text-soft);
     font-size: 0.8rem;
     text-align: center;
-    padding: 18px 12px;
+    padding: 18px 8px;
+}
+
+.footer-inner {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 6px 4px;
+    max-width: 100%;
 }
 
 .dot {
-    margin: 0 6px;
+    margin: 0 2px;
 }
 
-@media (max-width: 820px) {
+/* ==============================================
+   iOS / ANDROID MOVIL (hasta 575px)
+   ============================================== */
+@media screen and (max-width: 575px) {
+    :root {
+        --app-max: 100%;
+        --touch-min: 48px;
+    }
+
+    .hero {
+        text-align: center;
+        border-radius: 16px;
+    }
+
+    .tagline,
+    .subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .card {
+        border-radius: 14px;
+    }
+
     .card-header {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
         flex-direction: column;
-        align-items: flex-start;
+        -webkit-box-align: stretch;
+        -ms-flex-align: stretch;
+        align-items: stretch;
+    }
+
+    .card-header h2 {
+        text-align: center;
+    }
+
+    .card-header .btn-primary,
+    .controls .btn-primary,
+    .premium-select {
+        width: 100%;
+    }
+
+    .controls {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-align: stretch;
+        -ms-flex-align: stretch;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .serie-grid {
+        -ms-grid-columns: 1fr;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .poster-section {
+        max-width: 220px;
+        margin: 0 auto;
+    }
+
+    .info-grid {
+        -ms-grid-columns: 1fr;
+        grid-template-columns: 1fr;
+    }
+
+    .episode-top {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .footer-inner {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .footer .dot {
+        display: none;
+    }
+}
+
+/* ==============================================
+   TABLETS: iOS, Android 10+, HarmonyOS (576-991px)
+   ============================================== */
+@media screen and (min-width: 576px) and (max-width: 991px) {
+    :root {
+        --app-max: 900px;
+        --touch-min: 48px;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .tagline,
+    .subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .serie-grid {
+        -ms-grid-columns: 1fr;
+        grid-template-columns: 1fr;
+    }
+
+    .poster-section {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    .info-grid {
+        -ms-grid-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .controls {
         width: 100%;
     }
+}
 
-    .premium-select,
-    .btn-primary {
-        width: 100%;
+/* HarmonyOS / tablets tactiles en horizontal */
+@media screen and (min-width: 768px) and (max-width: 1200px) and (pointer: coarse) {
+    :root {
+        --touch-min: 48px;
+    }
+
+    .btn-primary,
+    .premium-select {
+        min-height: 48px;
+        font-size: 1rem;
+    }
+
+    .info-grid {
+        -ms-grid-columns: 1fr 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ==============================================
+   ESCRITORIO / NAVEGADORES PC (992px+)
+   Comodo Dragon, SeaMonkey, Midori, DuckDuckGo
+   ============================================== */
+@media screen and (min-width: 992px) {
+    .info-grid {
+        -ms-grid-columns: 1fr 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card-header,
+    .controls {
+        gap: 16px;
+    }
+}
+
+@media screen and (min-width: 992px) and (max-width: 1399px) {
+    .serie-grid {
+        -ms-grid-columns: 240px 1fr;
+        grid-template-columns: 240px 1fr;
+    }
+}
+
+/* ==============================================
+   PANTALLAS GRANDES PC (1400px+)
+   ============================================== */
+@media screen and (min-width: 1400px) {
+    :root {
+        --app-max: 1320px;
+    }
+
+    .hero {
+        padding: 64px 48px;
+    }
+
+    .hero h1 {
+        font-size: 5.8rem;
     }
 
     .serie-grid {
-        grid-template-columns: 1fr;
+        -ms-grid-columns: 280px 1fr;
+        grid-template-columns: 280px 1fr;
+        gap: 36px;
     }
 
-    .poster-section {
-        max-width: 240px;
+    .info-grid {
+        gap: 14px;
+    }
+
+    .content-area {
+        padding: 28px 32px;
+    }
+
+    .episode-list {
+        -ms-grid-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .episode-list .serie-title {
+        -ms-grid-column-span: 2;
+        grid-column: 1 / -1;
+    }
+}
+
+@media screen and (min-width: 1800px) {
+    :root {
+        --app-max: 1480px;
+    }
+
+    .info-grid {
+        -ms-grid-columns: 1fr 1fr 1fr 1fr;
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ==============================================
+   ANDROID TV / PANTALLAS GRANDES A DISTANCIA
+   UI 10-foot: textos y foco ampliados para control remoto
+   ============================================== */
+@media screen and (min-width: 960px) and (min-height: 540px) and (pointer: coarse),
+       screen and (min-width: 1280px) and (min-height: 720px) {
+    :root {
+        --touch-min: 56px;
+        --app-max: 1600px;
+    }
+
+    body {
+        font-size: 1.05rem;
+    }
+
+    .hero h1 {
+        font-size: 4.5rem;
+    }
+
+    .card-header h2,
+    .serie-title {
+        font-size: 1.5rem;
+    }
+
+    .btn-primary,
+    .premium-select {
+        min-height: 56px;
+        font-size: 1.05rem;
+        padding: 14px 22px;
+    }
+
+    .info-label {
+        font-size: 0.85rem;
+    }
+
+    .info-value,
+    .episode-meta,
+    .plot-text {
+        font-size: 1rem;
+    }
+
+    .episode-item {
+        padding: 18px;
+    }
+
+    .episode-item:focus-within {
+        border-color: var(--primary);
+        box-shadow: var(--focus-ring);
+    }
+
+    .serie-grid {
+        -ms-grid-columns: 300px 1fr;
+        grid-template-columns: 300px 1fr;
+        gap: 40px;
+    }
+
+    .episode-list {
+        -ms-grid-columns: 1fr 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .episode-list .serie-title {
+        -ms-grid-column-span: 3;
+        grid-column: 1 / -1;
+    }
+}
+
+/* ==============================================
+   LANDSCAPE EN MOVILES
+   ============================================== */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding: 20px 24px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .content-area {
+        min-height: 120px;
+    }
+}
+
+/* ==============================================
+   IMPRESION (navegadores PC)
+   ============================================== */
+@media print {
+    .bg-noise,
+    .vignette,
+    .btn-primary,
+    .controls {
+        display: none;
+    }
+
+    body,
+    .card {
+        background: #fff;
+        color: #000;
+    }
+}
+
+/* ==============================================
+   ACCESIBILIDAD
+   ============================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn-primary:active {
+        -webkit-transform: none;
+        transform: none;
+    }
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --border: rgba(220, 178, 77, 0.6);
+        --text-soft: #d8d8dc;
+    }
+
+    .btn-primary {
+        border: 2px solid #000;
     }
 }

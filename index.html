@@ -2,10 +2,14 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>FROM (2022) | Serie Oficial + PWA</title>
     <meta name="description" content="Aplicación dedicada a la serie FROM (2022) consumiendo OMDb API y lista de episodios por temporada.">
     <meta name="theme-color" content="#0b0b0f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -48,11 +52,13 @@
         </section>
 
         <footer class="footer">
-            <span>Powered by OMDb API</span>
-            <span class="dot">•</span>
-            <span>IMDb ID: tt9813792</span>
-            <span class="dot">•</span>
-            <span>PWA instalable</span>
+            <div class="footer-inner">
+                <span>Powered by OMDb API</span>
+                <span class="dot" aria-hidden="true">•</span>
+                <span>IMDb ID: tt9813792</span>
+                <span class="dot" aria-hidden="true">•</span>
+                <span>PWA instalable</span>
+            </div>
         </footer>
     </main>
 
